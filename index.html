@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a31">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GOALCARD">
+  <meta name="description" content="A private, offline-first goal planner. Your goals stay on your device.">
+  <title>GOALCARD — Make your next move</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="GOALCARD home"><span class="brand-mark">G</span><span>GOAL<span class="gold">CARD</span><small>YOUR LIFE, BY DESIGN</small></span></a>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-item" data-view="vision"><span>◎</span> My Vision</button>
+        <button class="nav-item" data-view="goals"><span>▤</span> My Goals</button>
+        <button class="nav-item" data-view="progress"><span>↗</span> Progress</button>
+        <button class="nav-item" data-view="achievements"><span>✧</span> Achievements</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-note"><span class="lock">▣</span><div><strong>Your goals are yours.</strong><small>Saved only on this device.</small></div></div><button class="text-button" id="backupBtn">↓ &nbsp;Backup & restore</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow" id="todayLabel">YOUR PERSONAL GOAL PLANNER</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button class="icon-button" id="installBtn" hidden title="Install GOALCARD">⇩ <span>Install app</span></button><button class="avatar" aria-label="Local profile">GC</button></div></header>
+      <section id="viewRoot" aria-live="polite"></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-view="dashboard"><span>◫</span><small>Home</small></button><button class="nav-item" data-view="vision"><span>◎</span><small>Vision</small></button><button class="nav-item" data-view="goals"><span>▤</span><small>Goals</small></button><button class="nav-item" data-view="progress"><span>↗</span><small>Progress</small></button><button class="nav-item" data-view="achievements"><span>✧</span><small>Awards</small></button>
+  </nav>
+  <dialog id="goalDialog"><form id="goalForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2 id="dialogTitle">Create a goal</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div><input type="hidden" id="goalId"><label>Goal title<input id="goalTitle" required maxlength="90" placeholder="What do you want to achieve?"></label><label>Category<select id="goalCategory"><option>Personal</option><option>Career</option><option>Health</option><option>Financial</option><option>Relationships</option><option>Learning</option><option>Other</option></select></label><div class="form-row"><label>Difficulty<select id="goalDifficulty"><option>Steady</option><option>Stretch</option><option>Ambitious</option></select></label><label>Target date<input id="goalDeadline" type="date"></label></div><label>Why does this matter to you?<textarea id="goalMotivation" rows="2" placeholder="Your reason is your fuel."></textarea></label><label>How do you want to feel?<input id="goalFeelings" placeholder="e.g. confident, energized, free"></label><label>Action plan <small>One action per line</small><textarea id="goalPlan" rows="3" placeholder="Research the options&#10;Take the first small step"></textarea></label><label>Milestones <small>One milestone per line</small><textarea id="goalMilestones" rows="3" placeholder="Complete the first step&#10;Reach the halfway point"></textarea></label><div class="dialog-actions"><button type="button" class="button secondary" id="cancelDialog">Cancel</button><button class="button primary" value="save">Save goal <span>→</span></button></div></form></dialog>
+  <dialog id="backupDialog"><form method="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR DATA, YOUR CHOICE</div><h2>Backup & restore</h2></div><button type="button" class="close-button" id="closeBackup" aria-label="Close">×</button></div><p class="muted">Your backup is a JSON file saved on your device. Restore it anytime to move your goals or keep a safe copy.</p><div class="backup-actions"><button type="button" class="button primary" id="exportBtn">↓ &nbsp;Export backup</button><label class="button secondary file-button">↑ &nbsp;Restore from file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div><p class="micro">Restoring adds goals from the backup to this device. It does not upload anything.</p></form></dialog>
+  <input id="visionInput" class="hidden-input" aria-hidden="true">
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
